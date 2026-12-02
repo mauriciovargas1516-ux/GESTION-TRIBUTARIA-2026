@@ -1,0 +1,221 @@
+{
+  "repo": "GESTION-TRIBUTARIA-2026",
+  "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
+  "carpeta": "apuntes_moodle",
+  "total_archivos": 20,
+  "resumen_ra": {
+    "General": 8,
+    "RA1": 4,
+    "RA2": 8
+  },
+  "por_ra": {
+    "General": [
+      "apunte_13.pdf",
+      "apunte_14.pdf",
+      "apunte_15.pdf",
+      "apunte_16.pdf",
+      "apunte_17.pdf",
+      "apunte_18.pdf",
+      "apunte_19.pdf",
+      "apunte_20.pdf"
+    ],
+    "RA1": [
+      "Caso GTTD Emision Facturas Falsas (Datos).pdf",
+      "Clase Facultades Fiscalizadoras GTD.pdf",
+      "Clase Infracciones Sanciones Delitos GTD.pdf",
+      "Clase Notificaciones GTD.pdf"
+    ],
+    "RA2": [
+      "Apunte IVA 2026.pdf",
+      "Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf",
+      "Clase 0 Check List Controles Evasión IVA.pdf",
+      "Ejerc-01 Ejercicio IVA (Datos).xls",
+      "Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx",
+      "Ejerc-03 Ejercicio IVA (Datos).xlsx",
+      "Ejerc-04 Ejercicio IVA (Datos).xlsx",
+      "IVA y Toma de Deciones GTD e.pdf"
+    ]
+  },
+  "archivos": [
+    {
+      "archivo": "apunte_13.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_13.pdf"
+    },
+    {
+      "archivo": "apunte_14.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_14.pdf"
+    },
+    {
+      "archivo": "apunte_15.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_15.pdf"
+    },
+    {
+      "archivo": "apunte_16.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_16.pdf"
+    },
+    {
+      "archivo": "apunte_17.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_17.pdf"
+    },
+    {
+      "archivo": "apunte_18.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_18.pdf"
+    },
+    {
+      "archivo": "apunte_19.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_19.pdf"
+    },
+    {
+      "archivo": "apunte_20.pdf",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/apunte_20.pdf"
+    },
+    {
+      "archivo": "Caso GTTD Emision Facturas Falsas (Datos).pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Caso GTTD Emision Facturas Falsas (Datos).pdf"
+    },
+    {
+      "archivo": "Clase Facultades Fiscalizadoras GTD.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Clase Facultades Fiscalizadoras GTD.pdf"
+    },
+    {
+      "archivo": "Clase Infracciones Sanciones Delitos GTD.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Clase Infracciones Sanciones Delitos GTD.pdf"
+    },
+    {
+      "archivo": "Clase Notificaciones GTD.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Clase Notificaciones GTD.pdf"
+    },
+    {
+      "archivo": "Apunte IVA 2026.pdf",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Apunte IVA 2026.pdf"
+    },
+    {
+      "archivo": "Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf"
+    },
+    {
+      "archivo": "Clase 0 Check List Controles Evasión IVA.pdf",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Clase 0 Check List Controles Evasión IVA.pdf"
+    },
+    {
+      "archivo": "Ejerc-01 Ejercicio IVA (Datos).xls",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Ejerc-01 Ejercicio IVA (Datos).xls"
+    },
+    {
+      "archivo": "Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx"
+    },
+    {
+      "archivo": "Ejerc-03 Ejercicio IVA (Datos).xlsx",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Ejerc-03 Ejercicio IVA (Datos).xlsx"
+    },
+    {
+      "archivo": "Ejerc-04 Ejercicio IVA (Datos).xlsx",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/Ejerc-04 Ejercicio IVA (Datos).xlsx"
+    },
+    {
+      "archivo": "IVA y Toma de Deciones GTD e.pdf",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+      "ruta_repo": "apuntes_moodle/IVA y Toma de Deciones GTD e.pdf"
+    }
+  ]
+}
