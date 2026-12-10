@@ -2,22 +2,22 @@
   "repo": "GESTION-TRIBUTARIA-2026",
   "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 25,
+  "total_archivos": 28,
   "resumen_ra": {
     "General": 3,
     "RA1": 5,
     "RA2": 9,
-    "RA3": 8
+    "RA3": 11
   },
   "programa_ra_auto": {},
   "por_ra": {
     "General": [
-      "apunte_19.pdf",
-      "apunte_23.pdf",
-      "apunte_24.pdf"
+      "apunte_22.pdf",
+      "apunte_26.pdf",
+      "apunte_27.pdf"
     ],
     "RA1": [
-      "apunte_25.pdf",
+      "apunte_28.pdf",
       "Caso GTTD Emision Facturas Falsas (Datos).pdf",
       "Clase Facultades Fiscalizadoras GTD.pdf",
       "Clase Infracciones Sanciones Delitos GTD.pdf",
@@ -25,7 +25,7 @@
     ],
     "RA2": [
       "Apunte IVA 2026.pdf",
-      "apunte_21.pdf",
+      "apunte_24.pdf",
       "Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf",
       "Clase 0 Check List Controles Evasión IVA.pdf",
       "Ejerc-01 Ejercicio IVA (Datos).xls",
@@ -40,14 +40,17 @@
       "3 Regimenes Tributarios Chile e.pdf",
       "4 Gastos Necesarios y Rechazados.pdf",
       "5 Gestion Tributaria Toma Decisiones e.pdf",
-      "apunte_18.pdf",
-      "apunte_20.pdf",
-      "apunte_22.pdf"
+      "apunte_21.pdf",
+      "apunte_23.pdf",
+      "apunte_25.pdf",
+      "Caso 02-Andes Data Analytics SpA.pdf",
+      "Rubrica Informe Seleccion Regimen Tributario.pdf",
+      "Rubrica Presentacion Oral.pdf"
     ]
   },
   "archivos": [
     {
-      "archivo": "apunte_19.pdf",
+      "archivo": "apunte_22.pdf",
       "ra": "General",
       "ra_motivo": "sin_match",
       "modulo": "Actividad : Evaluación N°1",
@@ -56,10 +59,10 @@
       "tamano": "888 KB",
       "titulo_detectado": "ORIGEN DE LOS IMPUESTOS",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_19.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_22.pdf"
     },
     {
-      "archivo": "apunte_23.pdf",
+      "archivo": "apunte_26.pdf",
       "ra": "General",
       "ra_motivo": "sin_match",
       "modulo": "Actividad : Evaluación N°1",
@@ -68,10 +71,10 @@
       "tamano": "532 KB",
       "titulo_detectado": "CICLO DE VIDA DEL",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_23.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_26.pdf"
     },
     {
-      "archivo": "apunte_24.pdf",
+      "archivo": "apunte_27.pdf",
       "ra": "General",
       "ra_motivo": "sin_match",
       "modulo": "Actividad : Evaluación N°1",
@@ -80,10 +83,10 @@
       "tamano": "1,3 MB",
       "titulo_detectado": "EDUCACIÓN FISCAL",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_24.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_27.pdf"
     },
     {
-      "archivo": "apunte_25.pdf",
+      "archivo": "apunte_28.pdf",
       "ra": "RA1",
       "ra_motivo": "pdf_contenido",
       "modulo": "Actividad : Evaluación N°1",
@@ -92,7 +95,7 @@
       "tamano": "513 KB",
       "titulo_detectado": "DERECHOS Y DEBERES DE LOS",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_25.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_28.pdf"
     },
     {
       "archivo": "Caso GTTD Emision Facturas Falsas (Datos).pdf",
@@ -155,7 +158,7 @@
       "ruta_repo": "apuntes_moodle/Apunte IVA 2026.pdf"
     },
     {
-      "archivo": "apunte_21.pdf",
+      "archivo": "apunte_24.pdf",
       "ra": "RA2",
       "ra_motivo": "pdf_contenido",
       "modulo": "Actividad : Evaluación N°1",
@@ -164,7 +167,7 @@
       "tamano": "409 KB",
       "titulo_detectado": "TIPOS DE IMPUESTOS EN CHILE",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_21.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_24.pdf"
     },
     {
       "archivo": "Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf",
@@ -311,7 +314,7 @@
       "ruta_repo": "apuntes_moodle/5 Gestion Tributaria Toma Decisiones e.pdf"
     },
     {
-      "archivo": "apunte_18.pdf",
+      "archivo": "apunte_21.pdf",
       "ra": "RA3",
       "ra_motivo": "pdf_contenido",
       "modulo": "Actividad : Evaluación N°1",
@@ -320,10 +323,10 @@
       "tamano": "233 KB",
       "titulo_detectado": "¿QUÉ SON LOS IMPUESTOS?",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_18.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_21.pdf"
     },
     {
-      "archivo": "apunte_20.pdf",
+      "archivo": "apunte_23.pdf",
       "ra": "RA3",
       "ra_motivo": "pdf_contenido",
       "modulo": "Actividad : Evaluación N°1",
@@ -332,10 +335,10 @@
       "tamano": "314 KB",
       "titulo_detectado": "¿QUIÉNES SON LOS",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_20.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_23.pdf"
     },
     {
-      "archivo": "apunte_22.pdf",
+      "archivo": "apunte_25.pdf",
       "ra": "RA3",
       "ra_motivo": "pdf_contenido",
       "modulo": "Actividad : Evaluación N°1",
@@ -344,7 +347,43 @@
       "tamano": "387 KB",
       "titulo_detectado": "LAS RENTAS Y SU CLASIFICACIÓN",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
-      "ruta_repo": "apuntes_moodle/apunte_22.pdf"
+      "ruta_repo": "apuntes_moodle/apunte_25.pdf"
+    },
+    {
+      "archivo": "Caso 02-Andes Data Analytics SpA.pdf",
+      "ra": "RA3",
+      "ra_motivo": "pdf_contenido",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "paginas": 2,
+      "tamano": "110 KB",
+      "titulo_detectado": "Evaluación GTTD",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start",
+      "ruta_repo": "apuntes_moodle/Caso 02-Andes Data Analytics SpA.pdf"
+    },
+    {
+      "archivo": "Rubrica Informe Seleccion Regimen Tributario.pdf",
+      "ra": "RA3",
+      "ra_motivo": "keyword_tema",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "paginas": 2,
+      "tamano": "63 KB",
+      "titulo_detectado": "Tarea de Análisis: Selección del Régimen Tributario",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start",
+      "ruta_repo": "apuntes_moodle/Rubrica Informe Seleccion Regimen Tributario.pdf"
+    },
+    {
+      "archivo": "Rubrica Presentacion Oral.pdf",
+      "ra": "RA3",
+      "ra_motivo": "pdf_contenido",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "paginas": 2,
+      "tamano": "81 KB",
+      "titulo_detectado": "Rúbrica de Presentación Oral (PowerPoint)",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start",
+      "ruta_repo": "apuntes_moodle/Rubrica Presentacion Oral.pdf"
     }
   ]
 }
