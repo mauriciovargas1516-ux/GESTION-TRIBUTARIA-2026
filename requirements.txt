@@ -6,3 +6,4 @@ requests
 pypdf
 google-auth
 openpyxl
+python-docx
