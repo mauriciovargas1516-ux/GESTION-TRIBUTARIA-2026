@@ -5,6 +5,10 @@ import plotly.express as px
 import streamlit as st
 
 import motor_sii_exportador as m_sii
+try:
+    import motor_entregables_tributaria as m_ent
+except Exception:
+    m_ent = None
 
 # ==============================================================================
 # CONFIGURACION DE PAGINA - SUITE GESTION TRIBUTARIA 2026
@@ -190,6 +194,7 @@ modulo_trib = st.sidebar.radio(
         "4. Analítica PGCT 2026: Fiscalización, Brechas y Riesgo SII",
         "5. Infracciones y Delitos (Art. 97 CT y Caso Espejo Tributario)",
         "6. Entrenamiento Mecánico (Modo Ciego) y Quiz de Cátedra",
+        "7. Generador de Entregables ULagos (Word, Excel, PPTX y ZIP)",
     ],
 )
 
@@ -643,3 +648,12 @@ elif modulo_trib.startswith("6."):
                     st.error(f"Incorrecto. {q['explicacion']}")
             st.divider()
         st.metric("Resultado Actual del Control", f"{puntaje} / {len(QUIZ_CATEDRA)}")
+
+# ==============================================================================
+# MODULO 7: GENERADOR DE ENTREGABLES ULAGOS (WORD, EXCEL, PPTX Y ZIP)
+# ==============================================================================
+elif modulo_trib.startswith("7."):
+    if m_ent is not None:
+        m_ent.renderizar_modulo_entregables_tributaria()
+    else:
+        st.warning("Módulo motor_entregables_tributaria.py no encontrado en el repositorio.")

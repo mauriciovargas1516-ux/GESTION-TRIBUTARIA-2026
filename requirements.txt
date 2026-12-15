@@ -7,3 +7,5 @@ pypdf
 google-auth
 openpyxl
 python-docx
+python-pptx
+Pillow
