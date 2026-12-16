@@ -1,109 +1,168 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import io
 import os
+import sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
-HTML_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Defensa_10min_Gestion_Tributaria.html")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import motor_entrenador_visual as mev
 
-SLIDES_JS = r"""[
-  {n:1,who:"Mauricio",sec:45,titulo:"1. Portada, Empresa y Objetivo de Decisión",chips:["Selección Régimen LIR","Flujo de Caja + Carga Total","SpA / Servicios"],guion:"Buenos días profesor. Con Carlos vamos a presentar el análisis de selección del régimen tributario para la toma de decisiones gerenciales. El foco no es solo pagar menos impuesto hoy en la empresa, sino evaluar la carga tributaria combinada —empresa más socios—, la liquidez para reinversión y el riesgo de contingencias ante el SII.",simple:"Marca el tono ejecutivo desde el segundo 1: decisión gerencial (empresa + socios + caja)."},
-  {n:2,who:"Mauricio",sec:75,titulo:"2. Diagnóstico Base y Gastos (Art. 31 vs. Art. 21 LIR)",chips:["Art. 31: Aptitud generar renta","Art. 21 inc. 1°: 40% punitivo","Acreditación fehaciente"],guion:"Partimos depurando la base imponible. Bajo el Artículo 31 de la LIR, solo se rebajan gastos necesarios: aquellos con aptitud para generar renta en el mismo o futuros ejercicios, vinculados al giro y acreditados fehacientemente con DTE y contratos. En contraste, cualquier gasto sin respaldo o ajeno al giro cae en el Artículo 21 inciso primero, gatillando un impuesto único punitivo del 40% en los regímenes empresariales que destruye la eficiencia fiscal.",simple:"Si el PPT muestra gastos rechazados, apunta a esa cifra y di: 'eso pega al 40% en 14 A y 14 D3'."},
-  {n:3,who:"Mauricio",sec:90,titulo:"3. Régimen Art. 14 A — Semi Integrado (27%)",chips:["IDPC 27%","Crédito parcial 65%","Restitución 35%","Contabilidad completa"],guion:"El primer régimen evaluado es el Artículo 14 letra A o Semi Integrado, pensado para grandes empresas o sociedades que superan los topes Pyme. Tributa sobre base devengada con contabilidad completa, paga un 27% de Impuesto de Primera Categoría y, al retirar utilidades, los socios solo ocupan el 65% de ese impuesto como crédito contra su Global Complementario, debiendo restituir el 35% restante. Eso eleva la carga combinada hasta cerca del 44,45% en tramos altos.",simple:"Tres datos fijos mirando el PPT: 27%, crédito 65%, restitución 35%."},
-  {n:4,who:"Mauricio",sec:90,titulo:"4. Regímenes Pro Pyme: Art. 14 D N°3 vs. Art. 14 D N°8",chips:["Tope 75.000 UF","14 D3: 25% + 100% crédito","14 D8: 0% IDPC empresa","Base percibida"],guion:"Para Pymes con ingresos promedio bajo 75.000 UF existen dos caminos. En el 14 D N°3 o Pro Pyme General, la empresa tributa sobre base percibida, accede a depreciación instantánea, paga 25% de IDPC (o tasa transitoria vigente) y entrega el 100% del crédito a los socios sin restitución. En el 14 D N°8 o Pro Pyme Transparente, la empresa queda liberada de IDPC (0%), pero el 100% de la base se asigna directamente al Global Complementario de los socios ese mismo año, exigiendo que todos sean contribuyentes de impuestos finales. Ahora Carlos continúa con la comparativa cuantitativa y la recomendación.",simple:"Minuto 5:00 exacto: cierra comparando 14 D3 (100% crédito) vs. 14 D8 (0% empresa) y dale el pase a Carlos."},
-  {n:5,who:"Carlos",sec:90,titulo:"5. Cuadro Comparativo de Carga Total (Empresa + Socios)",chips:["14 A vs 14 D3 vs 14 D8","Tasa Efectiva","Ahorro Fiscal"],guion:"Gracias Mauricio. Llevando estos tres regímenes a los números del caso, el cuadro comparativo muestra la diferencia real entre pagar a nivel empresa y la tributación final de los socios. El 14 A resulta el más costoso por la tasa del 27% y la restitución del 35% al retirar. Entre los Pro Pyme, la conveniencia depende directamente del tramo de Global Complementario de los socios y de cuánto planean retirar versus reinvertir dentro de la empresa.",simple:"Carlos: apunta directo a la última fila del cuadro (Carga Total y Tasa Efectiva) sin leer celda por celda."},
-  {n:6,who:"Carlos",sec:75,titulo:"6. Efecto en Flujo de Caja, Retiros e Incentivo al Ahorro",chips:["Liquidez de caja","Art. 14 E (Reinversión)","Tramo IGC socios"],guion:"Desde la gestión financiera, hay que mirar la caja. Si los socios están en tramos bajos de Global Complementario (bajo 25%), el 14 D N°8 libera caja inmediata al no pagar IDPC y baja la carga total. En cambio, si los socios tienen rentas altas (30% a 40%) y quieren reinvertir utilidades para crecer, el 14 D N°3 protege mucho mejor la caja porque posterga el Global Complementario hasta el retiro efectivo y permite usar el incentivo al ahorro del Art. 14 letra E.",simple:"Regla de oro: socios tramo bajo -> 14 D8; socios tramo alto que reinvierten -> 14 D3."},
-  {n:7,who:"Carlos",sec:75,titulo:"7. IVA en Servicios (Ley 21.420), F29 y Riesgos Art. 97 CT",chips:["Ley 21.420 (SpA = 19% IVA)","Art. 23 N°4 Automóviles","Art. 97 N°4 (50%–400%)"],guion:"En paralelo a Renta, la empresa debe cuidar tres frentes de cumplimiento. Primero, desde la Ley 21.420, los servicios prestados por una SpA (sociedad de capital) están afectos a 19% de IVA, salvo exención legal expresa o reorganización como Sociedad de Profesionales. Segundo, en el Formulario 29 se concilia mensualmente con el RCV, aplicando proporcionalidad acumulada si hay ventas exentas y excluyendo automóviles bajo el Art. 23 N°4. Tercero, evitar cualquier documento sin respaldo real que exponga a sanciones del Art. 97 del Código Tributario.",simple:"Conecta Renta (RA3) con IVA (RA2) y Código Tributario (RA1)."},
-  {n:8,who:"Carlos",sec:60,titulo:"8. Recomendación Final y Plan de Cumplimiento",chips:["Régimen recomendado","Control Art. 31/21","Revisión tope 75.000 UF"],guion:"En conclusión, recomendamos acoger la empresa al régimen óptimo que arroja menor carga combinada y mejor flujo de caja para la política de retiros proyectada, junto con tres medidas de gobierno tributario: protocolo documental para blindar el Artículo 31 y llevar a cero el Artículo 21, conciliación mensual RCV–F29 y monitoreo anual del tope de 75.000 UF y de la tasa marginal de los socios antes de cada cierre comercial. Muchas gracias profesor, quedamos atentos a sus preguntas.",simple:"Cierre limpio en 9:50–10:00: recomendación clara + 3 controles concretos."}
-]"""
 
-QA_JS = r"""[
-  {cat:"Regímenes LIR",q:"1. ¿Diferencia esencial entre el crédito de 14 A y el de 14 D N°3?",a:"En 14 A la empresa paga 27% pero el socio solo imputa el 65% como crédito (restituye 35%). En 14 D N°3 paga 25% (o transitoria vigente) y el socio imputa el 100% sin restitución."},
-  {cat:"Regímenes LIR",q:"2. ¿Cuándo conviene 14 D N°8 (Transparente) por sobre 14 D N°3?",a:"Cuando los socios están en tramos bajos de IGC (menores a 25%) y la empresa necesita máxima liquidez al no pagar IDPC, siempre que todos los dueños sean contribuyentes de impuestos finales."},
-  {cat:"Regímenes LIR",q:"3. ¿Qué pasa si los socios están en tramo 35%–40% de IGC y eligen 14 D N°8?",a:"Mala decisión: en 14 D N°8 el 100% de la utilidad tributa de inmediato al 35%–40% aunque no retiren nada. Ahí conviene 14 D N°3 para pagar solo 25% en la empresa y postergar el IGC."},
-  {cat:"Regímenes LIR",q:"4. ¿Requisitos clave para entrar y mantenerse en Pro Pyme (14 D)?",a:"Promedio de ingresos brutos 3 años <= 75.000 UF (máx. 85.000 UF en 1 año), capital efectivo inicial <= 85.000 UF y rentas pasivas <= 35% de los ingresos brutos."},
-  {cat:"Regímenes LIR",q:"5. ¿Qué permite el Art. 14 letra E (incentivo al ahorro) en 14 D N°3?",a:"Rebajar hasta el 50% de la RLI que se mantenga reinvertida en la empresa (tope 5.000 UF), bajando el IDPC y fortaleciendo liquidez."},
-  {cat:"Gastos Art. 31 / 21",q:"6. ¿Requisitos para que un gasto sea aceptado (Art. 31 LIR)?",a:"Aptitud de generar renta en el mismo o futuros ejercicios, vínculo con el interés/giro, estar pagado o adeudado, no rebajado como costo y acreditado fehacientemente."},
-  {cat:"Gastos Art. 31 / 21",q:"7. ¿Cómo castiga el Art. 21 LIR un gasto rechazado?",a:"Si no es atribuible a un socio: impuesto único de 40% a la empresa (inc. 1°). Si es atribuible a un socio: se suma a su IGC más 10% de recargo (inc. 3°)."},
-  {cat:"Gastos Art. 31 / 21",q:"8. ¿Por qué 14 D N°3 alivia caja con base percibida y depreciación instantánea?",a:"Ingresos tributan al percibirse y gastos al pagarse, y los activos fijos se deprecian en el mismo año de compra, reduciendo la base imponible."},
-  {cat:"IVA y Cumplimiento",q:"9. ¿Por qué una SpA de servicios paga IVA (19%) desde la Ley 21.420?",a:"La Ley 21.420 gravó todos los servicios remunerados; una SpA es sociedad de capital (19%). Solo quedan exentas las Sociedades de Profesionales registradas (personas naturales con títulos afines) y Arts. 12–13 LIVS."},
-  {cat:"IVA y Cumplimiento",q:"10. ¿Qué establece el Art. 23 N°4 D.L. 825 sobre vehículos?",a:"Automóviles y station wagons no dan derecho a Crédito Fiscal (pasa a costo/gasto), salvo giro habitual o autorización expresa del Director del SII. Furgones de carga y maquinaria sí dan crédito."},
-  {cat:"IVA y Cumplimiento",q:"11. ¿Cómo opera la proporcionalidad de IVA (Art. 23 N°3)?",a:"Sobre compras de uso común se recupera solo el % que representan las ventas afectas acumuladas del año sobre las ventas totales acumuladas (afectas + exentas)."},
-  {cat:"IVA y Cumplimiento",q:"12. ¿Sanción por facturas falsas (Art. 97 N°4 CT)?",a:"Restitución del IVA indebido con reajustes/intereses, rechazo del gasto (Art. 21 al 40%) y delito tributario penal: multa 50% a 400% del tributo eludido más presidio."}
-]"""
+def build_charts():
+    def _f2b(fig):
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=180, bbox_inches="tight", facecolor="white")
+        plt.close(fig)
+        return mev.imagen_a_b64(buf.getvalue(), max_w=1050)
 
-FC_JS = r"""[
-  ["Art. 14 A — Semi Integrado","IDPC 27% · Crédito 65% (restitución 35%) · Base devengada · Contabilidad completa."],
-  ["Art. 14 D N°3 — Pro Pyme General","IDPC 25% (o 12,5% trans.) · Crédito 100% · Base percibida · Depreciación instantánea."],
-  ["Art. 14 D N°8 — Pro Pyme Transparente","IDPC 0% empresa · 100% tributa directo en IGC socios · Solo contribuyentes imp. finales."],
-  ["Topes Pro Pyme (Art. 14 D)","Ingresos prom. 3 años <= 75.000 UF (máx. 85.000 UF) · Rentas pasivas <= 35%."],
-  ["Art. 31 LIR (Gasto Necesario)","Aptitud de generar renta + vínculo al giro + pagado/adeudado + acreditación fehaciente."],
-  ["Art. 21 LIR (Gasto Rechazado)","Inc. 1°: 40% impuesto único empresa · Inc. 3°: IGC socio + 10% recargo."],
-  ["Art. 14 E (Incentivo al Ahorro)","Rebaja hasta 50% de RLI reinvertida (tope 5.000 UF) en Pro Pyme General."],
-  ["Ley 21.420 (IVA Servicios)","SpA / S.A. pagan 19% IVA; exentas Soc. de Profesionales registradas y Arts. 12–13."],
-  ["Art. 23 N°3 y N°4 D.L. 825","N°3: Proporcionalidad acumulada · N°4: Automóviles / station wagons = 0% Crédito Fiscal."],
-  ["Plazos Inicio / Término Giro","Arts. 68 y 69 CT: dentro de los 2 meses siguientes al mes del hecho."],
-  ["Remanente IVA en UTM","Remanente CLP ÷ UTM mes de declaración (se reajusta al mes siguiente)."],
-  ["Art. 97 N°4 CT (Facturas Falsas)","Delito penal: multa 50% a 400% + presidio + restitución IVA + Art. 21."]
-]"""
+    ch = {}
+    fig, ax = plt.subplots(figsize=(8.6, 4.1))
+    cats = ["Ingresos\nAnuales", "Gastos Aceptados\n(Art. 31 LIR)", "Base Operacional\n(RLI)", "Gasto Rechazado\n(Art. 21)", "Castigo 40%\n(Art. 21 inc. 1°)"]
+    vals = [180, 110, 70, 5, 2]
+    bars = ax.bar(cats, vals, color=["#1D4ED8", "#0F766E", "#0284C7", "#D97706", "#DC2626"], edgecolor="#0F172A", lw=0.6, width=0.55)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x()+b.get_width()/2, v+3, f"${v} MM", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    ax.set_ylim(0, 210); ax.set_ylabel("Millones de pesos ($ CLP)", fontweight="bold")
+    ax.set_title("Depuración de Base Imponible: Art. 31 vs. Impuesto Único 40% Art. 21 LIR", fontweight="bold", color="#0F294A")
+    ax.grid(axis="y", ls=":", alpha=0.5)
+    ch[2] = _f2b(fig)
 
-html = f"""<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestión Tributaria — Entrenador Defensa 10 Min (Mauricio y Carlos)</title>
-<style>
-:root{{--navy:#0F294A;--blue:#00549F;--bl:#EFF6FF;--teal:#0F766E;--tl:#F0FDF4;--amb:#D97706;--al:#FFFBEB;--red:#DC2626;--sd:#0F172A;--sm:#475569;--bd:#CBD5E1;--bg:#F4F6F9;--wh:#FFF}}
-*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Calibri,Arial,sans-serif;background:var(--bg);color:var(--sd);line-height:1.5;padding-bottom:44px}}
-.top{{background:linear-gradient(135deg,var(--navy),#1E3A8A);color:#fff;padding:16px;border-bottom:4px solid var(--amb);position:sticky;top:0;z-index:50}}
-.in{{max-width:1000px;margin:0 auto}}.top h1{{font-size:1.12rem;font-weight:800}}.sub{{font-size:.82rem;color:#DBEAFE;margin-top:2px}}
-.pill{{display:inline-block;margin-top:7px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);color:#FEF08A;font-size:.77rem;font-weight:700;padding:4px 10px;border-radius:99px}}
-.wrap{{max-width:1000px;margin:12px auto 0;padding:0 12px}}
-.tabs{{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}}@media(max-width:660px){{.tabs{{grid-template-columns:repeat(2,1fr)}}}}
-.tb{{border:1.5px solid var(--bd);background:#fff;padding:10px 8px;border-radius:9px;font-size:.82rem;font-weight:800;cursor:pointer}}.tb.on{{background:var(--navy);color:#fff;border-color:var(--navy)}}
-.pan{{display:none}}.pan.on{{display:block}}
-.tcard{{background:#fff;border:1.5px solid var(--bd);border-left:5px solid var(--blue);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}}
-.td{{font-family:Consolas,monospace;font-size:2rem;font-weight:800;color:var(--navy);line-height:1}}.td.w{{color:var(--amb)}}.td.d{{color:var(--red)}}
-.tm{{font-size:.78rem;color:var(--sm);font-weight:600;margin-top:3px}}.row{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
-.btn{{border:1px solid var(--bd);background:#fff;color:var(--sd);padding:7px 11px;border-radius:7px;font-size:.79rem;font-weight:700;cursor:pointer}}
-.bp{{background:var(--blue);color:#fff;border-color:var(--blue)}}.bt{{background:var(--teal);color:#fff;border-color:var(--teal)}}.ba{{background:var(--amb);color:#fff;border-color:var(--amb)}}.bo{{background:var(--navy);color:#FEF08A;border-color:var(--navy)}}
-.pw{{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:10px 14px;margin-bottom:12px}}.ph{{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:6px}}
-.pt{{height:9px;background:#E2E8F0;border-radius:99px;overflow:hidden}}.pf{{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));width:0%;transition:width .25s}}
-.sc{{background:#fff;border:1.5px solid var(--bd);border-radius:10px;margin-bottom:10px;overflow:hidden}}.sc.done{{border-color:#10B981;background:#FAFFFC}}
-.sh{{background:#F8FAFC;padding:10px 14px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}}.sc.done .sh{{background:#ECFDF5}}
-.st{{font-size:.92rem;font-weight:800;color:var(--navy)}}.bw{{font-size:.73rem;font-weight:800;padding:2px 8px;border-radius:99px}}.wm{{background:#DBEAFE;color:#1E40AF}}.wc{{background:#F3E8FF;color:#6B21A8}}
-.btim{{background:#F1F5F9;border:1px solid var(--bd);font-family:Consolas,monospace;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:99px}}
-.sb{{padding:12px 14px}}.gbox{{font-size:.9rem;background:#F8FAFC;border-left:3.5px solid var(--blue);padding:9px 12px;border-radius:0 7px 7px 0;margin-bottom:9px}}
-.bl-on .gbox{{filter:blur(5.5px);user-select:none;cursor:pointer}}.bl-on .gbox.pk{{filter:none}}
-.chips{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}}.ch{{background:var(--al);border:1px solid #FDE68A;color:#92400E;font-size:.76rem;font-weight:800;padding:3px 8px;border-radius:6px}}
-.sbox{{font-size:.82rem;color:#134E4A;background:var(--tl);border:1px solid #A7F3D0;border-radius:7px;padding:7px 10px}}
-.qc{{background:#fff;border:1.5px solid var(--bd);border-left:4px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:10px}}
-.qt{{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;color:var(--blue);background:var(--bl);padding:2px 8px;border-radius:99px;margin-bottom:5px}}
-.qq{{font-size:.92rem;font-weight:800;color:var(--navy);margin-bottom:8px}}.qa{{display:none;margin-top:8px;padding:9px 11px;background:var(--tl);border:1px solid #A7F3D0;border-radius:7px;font-size:.86rem;color:#064E3B}}.qa.op{{display:block}}
-.fg{{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}}
-.fc{{background:#fff;border:1.5px solid var(--bd);border-top:4px solid var(--blue);border-radius:10px;padding:14px;cursor:pointer;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}}
-.fc.fl{{background:var(--navy);color:#fff;border-top-color:var(--amb)}}.ff{{font-size:.88rem;font-weight:800;color:var(--navy)}}.fc.fl .ff{{display:none}}.fb{{display:none;font-size:.86rem}}.fc.fl .fb{{display:block}}.fh{{font-size:.72rem;color:var(--sm);margin-top:10px;font-weight:700}}.fc.fl .fh{{color:#FDE047}}
-.sim{{background:#fff;border:1.5px solid var(--bd);border-radius:10px;padding:14px}}.sg{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}}@media(max-width:720px){{.sg{{grid-template-columns:1fr}}}}
-.ig label{{display:block;font-size:.76rem;font-weight:800;color:var(--sm);margin-bottom:3px}}.ig input,.ig select{{width:100%;padding:7px 9px;border:1.3px solid var(--bd);border-radius:7px;font-family:Consolas,monospace;font-size:.88rem;font-weight:700}}
-table{{width:100%;border-collapse:collapse;font-size:.82rem}}th,td{{padding:7px 8px;border:1px solid #E2E8F0;text-align:right}}th{{background:var(--navy);color:#fff;text-align:center}}td:first-child{{text-align:left;font-weight:800;color:var(--navy)}}tr.best td{{background:#DCFCE7!important;font-weight:800;color:#065F46}}
-</style></head><body>
-<div class="top"><div class="in"><h1>Gestión Tributaria — Entrenador de Exposición Oral 10 Min (Sin Papel)</h1>
-<div class="sub">Mauricio Vargas y Carlos Benavides | Prof. Richard Arnoldo Villanueva Soto | ULagos 2026</div>
-<div class="pill">⏱️ 10:00 MINUTOS EXACTOS (5:00 MAURICIO + 5:00 CARLOS) · MODO SIN PAPEL · DEFENSA DE COMISIÓN</div></div></div>
-<div class="wrap">
-<div class="tabs">
-<button class="tb on" onclick="oT('p1',this)">1. Guion 10 Min (5 + 5)</button>
-<button class="tb" onclick="oT('p2',this)">2. 12 Preguntas Profe</button>
-<button class="tb" onclick="oT('p3',this)">3. Flashcards Leyes</button>
-<button class="tb" onclick="oT('p4',this)">4. Simulador LIR en Vivo</button>
-</div>
-<div id="p1" class="pan on">
-<div class="tcard"><div><div id="tmr" class="td">10:00</div><div id="tm" class="tm">Bloques 1–4 Mauricio (0:00–5:00) · Bloques 5–8 Carlos (5:00–10:00)</div></div>
-<div class="row"><button class="btn bp" onclick="sT()">▶ Iniciar 10:00</button><button class="btn" onclick="pT()">⏸ Pausar</button><button class="btn" onclick="rT()">↺ Reiniciar</button><button id="bb" class="btn ba" onclick="tB()">👁️ Modo Sin Papel: OFF</button></div></div>
-<div class="row" style="margin-bottom:10px;"><button class="btn bp" onclick="fW('Todos',this)">Todos (10:00)</button><button class="btn" onclick="fW('Mauricio',this)">Solo Mauricio (5:00)</button><button class="btn" onclick="fW('Carlos',this)">Solo Carlos (5:00)</button></div>
-<div class="pw"><div class="ph"><span>Progreso sin mirar papeles</span><span id="pt">0 / 8</span></div><div class="pt"><div id="pf" class="pf"></div></div></div>
-<div id="sc"></div></div>
-<div id="p2" class="pan">
-<div class="row" style="margin-bottom:10px;"><button class="btn ba" onclick="rq()">🎯 Sortear Pregunta</button><button class="btn bp" onclick="fQ('Todas',this)">Todas (12)</button><button class="btn" onclick="fQ('Regímenes LIR',this)">Regímenes LIR</button><button class="btn" onclick="fQ('Gastos Art. 31 / 21',this)">Gastos Art. 31 / 21</button><button class="btn" onclick="fQ('IVA y Cumplimiento',this)">IVA y Cumplimiento</button></div>
-<div id="rqs"></div><div id="qc"></div></div>
-<div id="p3" class="pan"><div id="fc" class="fg"></div></div>
-<div id="p4" class="pan"><div class="sim">
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 4.0))
+    regs = ["Art. 14 A\n(Semi Int.)", "Art. 14 D N°3\n(Pro Pyme Gral.)", "Art. 14 D N°8\n(Transparente)"]
+    b1 = ax1.bar(regs, [27, 25, 0], color=["#DC2626", "#1D4ED8", "#0F766E"], edgecolor="#0F172A", lw=0.6, width=0.5)
+    for b, v in zip(b1, [27, 25, 0]): ax1.text(b.get_x()+b.get_width()/2, v+0.8, f"{v}%", ha="center", fontweight="bold")
+    ax1.set_ylim(0, 33); ax1.set_title("Tasa IDPC Nivel Empresa (%)", fontweight="bold", color="#0F294A"); ax1.grid(axis="y", ls=":", alpha=0.5)
+    b2 = ax2.bar(regs, [65, 100, 100], color=["#D97706", "#059669", "#0F766E"], edgecolor="#0F172A", lw=0.6, width=0.5)
+    for b, v, lbl in zip(b2, [65, 100, 100], ["65%\n(Restit. 35%)", "100%\n(Integrado)", "100% Directo\na IGC Socios"]):
+        ax2.text(b.get_x()+b.get_width()/2, v+2.5, lbl, ha="center", fontsize=8.5, fontweight="bold")
+    ax2.set_ylim(0, 122); ax2.set_title("Integración / Crédito a Socios (%)", fontweight="bold", color="#0F294A"); ax2.grid(axis="y", ls=":", alpha=0.5)
+    fig.tight_layout()
+    ch[3] = _f2b(fig); ch[4] = ch[3]
+
+    fig, ax = plt.subplots(figsize=(8.8, 4.1))
+    regs_s = ["Art. 14 A\n(Semi Integrado)", "Art. 14 D N°3\n(Pro Pyme Gral.)", "Art. 14 D N°8\n(Transparente)"]
+    idpc_v, art21_v, igc_v = np.array([18.90, 17.50, 0.0]), np.array([2.0, 2.0, 0.0]), np.array([0.16, 0.0, 13.50])
+    x = np.arange(3)
+    ax.bar(x, idpc_v, width=0.48, label="IDPC Empresa", color="#1D4ED8")
+    ax.bar(x, art21_v, width=0.48, bottom=idpc_v, label="Impuesto Art. 21 (40%)", color="#DC2626")
+    ax.bar(x, igc_v, width=0.48, bottom=idpc_v+art21_v, label="IGC Neto Socios", color="#0F766E")
+    for xi, tot in zip(x, idpc_v+art21_v+igc_v): ax.text(xi, tot+0.5, f"${tot:.2f} MM", ha="center", fontweight="bold", fontsize=10, color="#0F294A")
+    ax.set_xticks(x); ax.set_xticklabels(regs_s, fontweight="bold"); ax.set_ylim(0, 25)
+    ax.set_ylabel("Carga Tributaria Total ($ MM CLP)", fontweight="bold")
+    ax.set_title("Carga Combinada (Empresa + Socios) · Ahorro 14 D8 vs 14 A: $7,56 MM", fontweight="bold", color="#0F294A")
+    ax.legend(loc="upper right", fontsize=8.5); ax.grid(axis="y", ls=":", alpha=0.5)
+    ch[5] = _f2b(fig)
+
+    igc_r = np.linspace(0, 40, 41)
+    c_14a = 18.9 + 2.0 + np.maximum(0, (((70-18.9)*0.5)/0.73)*(igc_r/100 - 0.27*0.65))
+    c_14d3 = 17.5 + 2.0 + np.maximum(0, (((70-17.5)*0.5)/0.75)*(igc_r/100 - 0.25))
+    c_14d8 = 75.0 * (igc_r / 100.0)
+    fig, ax = plt.subplots(figsize=(8.8, 4.1))
+    ax.plot(igc_r, c_14a, lw=2.5, color="#DC2626", label="Art. 14 A (Semi Integrado 27%)")
+    ax.plot(igc_r, c_14d3, lw=2.5, color="#1D4ED8", label="Art. 14 D N°3 (Pro Pyme Gral. 25%)")
+    ax.plot(igc_r, c_14d8, lw=2.8, color="#0F766E", label="Art. 14 D N°8 (Transparente 0% IDPC)")
+    ax.axvline(26.0, color="#D97706", ls="--", lw=1.6)
+    ax.text(26.6, 8.5, "Punto de cruce (~26% IGC)\nIzquierda: conviene 14 D N°8\nDerecha: conviene 14 D N°3", fontsize=8.3, fontweight="bold", color="#92400E", bbox=dict(boxstyle="round,pad=0.35", fc="#FFFBEB", ec="#F59E0B"))
+    ax.set_xlabel("Tasa Media Global Complementario Socios (%)", fontweight="bold")
+    ax.set_ylabel("Carga Combinada ($ MM CLP)", fontweight="bold")
+    ax.set_title("Regla de Oro: ¿14 D N°8 o 14 D N°3 según el Tramo IGC de los Socios?", fontweight="bold", color="#0F294A")
+    ax.legend(loc="upper left", fontsize=8.3); ax.grid(ls=":", alpha=0.5)
+    ch[6] = _f2b(fig)
+
+    fig, ax = plt.subplots(figsize=(8.8, 4.0))
+    items = ["Restitución IVA\nCrédito (19%)", "Gasto Rechazado\nArt. 21 (40%)", "Multa Penal Mín.\nArt. 97 N°4 (50%)", "Multa Penal Máx.\nArt. 97 N°4 (400%)"]
+    vals_f = [9.5, 20.0, 4.75, 38.0]
+    bars = ax.barh(items[::-1], vals_f[::-1], color=["#DC2626", "#D97706", "#1D4ED8", "#0F766E"], edgecolor="#0F172A", lw=0.6)
+    for b, v in zip(bars, vals_f[::-1]): ax.text(v+0.8, b.get_y()+b.get_height()/2, f"${v:.2f} MM", va="center", fontweight="bold", fontsize=9.2)
+    ax.set_xlim(0, 46); ax.set_xlabel("Impacto Financiero ($ MM CLP sobre $50 MM netos falsos)", fontweight="bold")
+    ax.set_title("Riesgo Art. 97 N°4 CT (Facturas Falsas): IVA + Renta + Multa Penal", fontweight="bold", color="#0F294A")
+    ax.grid(axis="x", ls=":", alpha=0.5)
+    ch[7] = _f2b(fig)
+    return ch
+
+
+def main():
+    ch = build_charts()
+    slides = [
+      {"n":1,"who":"Mauricio","sec":45,"img":"","etq":"Lámina 1 · Encuadre","tit":"Selección de Régimen Tributario para la Toma de Decisiones",
+       "mini_html":"<div class='mini-grid g1'><div class='mbox accent'><b>Gestión Tributaria 2026 — ULagos</b><br>Evaluación comparada Art. 14 A · Art. 14 D N°3 · Art. 14 D N°8 (LIR)<br>Carga Combinada (Empresa + Socios) + Liquidez de Caja + Cumplimiento SII</div></div>",
+       "senala":"Mira al profesor sin papeles. Presenta el objetivo: optimizar la carga combinada empresa + socios y cuidar la caja.",
+       "hablado":["Buenos días profesor. Con Carlos presentamos nuestro análisis de <b>selección de régimen tributario</b> para la toma de decisiones gerenciales.","El foco no es mirar solo la tasa de la empresa, sino evaluar la <b>carga combinada empresa más socios</b>, la <b>liquidez para reinvertir</b> y el <b>riesgo ante el SII</b>."],
+       "puente":"Partamos mirando cómo depuramos la base imponible y los gastos."},
+      {"n":2,"who":"Mauricio","sec":75,"img":ch[2],"etq":"Lámina 2 · Gastos LIR","tit":"Depuración de Base: Art. 31 vs. Castigo del 40% Art. 21",
+       "senala":"Recorre las 5 barras de izquierda a derecha: Ingresos menos Art. 31 = RLI; a la derecha en naranja y rojo, el gasto rechazado gatilla 40% punitivo.",
+       "hablado":["En el gráfico vemos el primer filtro crítico de la Ley de la Renta: separar <b>gastos aceptados</b> de <b>gastos rechazados</b>.","Bajo el <b>Artículo 31</b>, solo rebajan base los gastos necesarios vinculados al giro y acreditados con DTE y contratos.","En cambio, la <b>barra naranja</b> muestra cómo un gasto sin respaldo cae en el <b>Artículo 21 inciso primero</b> y paga un <b>impuesto único del 40%</b> en la barra roja."],
+       "puente":"Con la base clara, comparemos los tres regímenes vigentes."},
+      {"n":3,"who":"Mauricio","sec":90,"img":ch[3],"etq":"Lámina 3 · Art. 14 A","tit":"Régimen Art. 14 A — Semi Integrado (27% y crédito parcial)",
+       "senala":"Apunta a la primera barra en ambos gráficos: izquierda roja = 27% IDPC empresa; derecha naranja = solo 65% de crédito para socios (restitución del 35%).",
+       "hablado":["En la <b>primera columna</b> vemos el <b>Artículo 14 A o Semi Integrado</b>, para grandes empresas o firmas sobre 75.000 UF.","Tributa en <b>base devengada con contabilidad completa</b> pagando <b>27% de IDPC</b> en la empresa.","Su costo clave está a la derecha: al retirar utilidades, los socios solo imputan el <b>65% como crédito</b> y deben <b>restituir el 35%</b>, llevando la tasa combinada hasta cerca de <b>44,45%</b>."],
+       "puente":"Ahora revisemos las dos alternativas diseñadas para Pymes."},
+      {"n":4,"who":"Mauricio","sec":90,"img":ch[4],"etq":"Lámina 4 · Art. 14 D N°3 y N°8","tit":"Regímenes Pro Pyme: General (100% crédito) vs. Transparente (0% IDPC)",
+       "senala":"Apunta a las barras azul y verde: 14 D N°3 paga 25% con 100% crédito integrado; 14 D N°8 paga 0% empresa y asigna el 100% al IGC de los socios.",
+       "hablado":["Para Pymes bajo <b>75.000 UF</b> tenemos las barras azul y verde.","En el <b>14 D N°3 (Pro Pyme General)</b> se tributa en <b>base percibida</b> con <b>depreciación instantánea</b>, tasa de <b>25%</b> y <b>100% de crédito</b> sin restitución.","En el <b>14 D N°8 (Transparente)</b> la empresa paga <b>0% de IDPC</b> y toda la base tributa directo en el <b>Global Complementario</b> de los socios ese mismo año. Ahora Carlos sigue con los números comparados."],
+       "puente":"Minuto 5:00 exacto — pase a Carlos."},
+      {"n":5,"who":"Carlos","sec":90,"img":ch[5],"etq":"Lámina 5 · Comparativa Carga","tit":"Carga Tributaria Combinada: Empresa + Art. 21 + Socios",
+       "senala":"Compara las 3 barras apiladas: 14 A más cara ($21,06 MM), 14 D3 baja a $19,50 MM y 14 D8 cae a $13,50 MM (ahorro $7,56 MM con IGC 18%).",
+       "hablado":["Gracias Mauricio. En las barras apiladas se ve el impacto combinado real empresa más socios.","El <b>14 A resulta el más caro</b> por su tasa del 27%, el castigo del Artículo 21 en rojo y la restitución del 35%.","Entre los Pro Pyme, el <b>14 D N°3</b> mejora la integración y el <b>14 D N°8</b> logra la menor carga cuando los socios están en tramos bajos de Global Complementario."],
+       "puente":"Pero eso depende del tramo de los socios: veamos el punto de cruce."},
+      {"n":6,"who":"Carlos","sec":75,"img":ch[6],"etq":"Lámina 6 · Curva de Decisión","tit":"Regla de Oro según Tramo IGC y Liquidez para Reinvertir",
+       "senala":"Apunta a la línea punteada amarilla (~26% IGC): izquierda gana verde (14 D8 libera caja); derecha gana azul (14 D3 posterga IGC + Art. 14 E).",
+       "hablado":["Este gráfico resume la regla de oro gerencial según el <b>tramo de Global Complementario de los socios</b>.","A la <b>izquierda de la línea punteada</b> (socios bajo 25%), la <b>línea verde del 14 D N°8</b> libera caja inmediata y reduce la carga total.","A la <b>derecha</b> (socios en tramos de 30% a 40% que reinvierten), conviene la <b>línea azul del 14 D N°3</b>: difiere el IGC hasta el retiro y permite usar el <b>Artículo 14 letra E</b>."],
+       "puente":"Además de Renta, cuidemos el IVA y los riesgos del Código Tributario."},
+      {"n":7,"who":"Carlos","sec":75,"img":ch[7],"etq":"Lámina 7 · IVA y Art. 97 CT","tit":"IVA en Servicios (Ley 21.420), F29 y Riesgo Penal Art. 97 N°4",
+       "senala":"Señala las barras de contingencia de facturas falsas ($9,5M IVA + $20M Art. 21 + multa 50%–400%), y conéctalo con Ley 21.420 (SpA = 19%) y Art. 23 N°4.",
+       "hablado":["En paralelo a Renta, la empresa debe resguardar tres controles mensuales.","Primero, bajo <b>Ley 21.420</b> los servicios de una <b>SpA pagan 19% de IVA</b> (salvo Sociedad de Profesionales registrada o Arts. 12–13). Segundo, en el <b>F29</b> conciliar RCV, aplicar proporcionalidad acumulada y excluir automóviles por <b>Artículo 23 N°4</b>.","Y tercero, como muestran las barras, cualquier factura falsa gatilla restitución de IVA, 40% en Renta y delito penal del <b>Artículo 97 N°4</b> (multa <b>50% a 400% más presidio</b>)."],
+       "puente":"Cerramos con nuestra recomendación y plan de cumplimiento."},
+      {"n":8,"who":"Carlos","sec":60,"img":"","etq":"Lámina 8 · Recomendación","tit":"Decisión Estratégica y 3 Controles de Gobierno Tributario",
+       "mini_html":"<div class='mini-grid g3'><div class='mbox accent'><b>1. Elección Régimen</b><br>Pro Pyme óptimo según tramo IGC y política de retiros (14 D8 tramo bajo / 14 D3 reinversión).</div><div class='mbox'><b>2. Blindaje Art. 31/21</b><br>Respaldo fehaciente con DTE y contratos para llevar a $0 el castigo del 40%.</div><div class='mbox'><b>3. Control Anual SII</b><br>Conciliación mensual RCV–F29 + revisión anual de tope 75.000 UF.</div></div>",
+       "senala":"Señala los 3 bloques finales y cierra agradeciendo antes del minuto 10:00.",
+       "hablado":["En síntesis, recomendamos acoger la firma al <b>régimen Pro Pyme óptimo</b> según la curva de carga combinada y reinversión, descartando el sobre-costo del 14 A.","Esto se sostiene con tres controles: <b>blindaje documental Art. 31</b> para llevar a cero el Artículo 21, <b>conciliación mensual RCV–F29</b> y <b>monitoreo anual del tope de 75.000 UF</b> y tramo de socios. Muchas gracias profesor."],
+       "puente":"Fin de los 10:00 minutos — atentos a sus preguntas."}
+    ]
+
+    qa = [
+      {"cat":"Regímenes LIR","q":"1. ¿Diferencia práctica entre el crédito de 14 A y 14 D N°3?","a":"En 14 A la empresa paga 27% pero el socio imputa solo el 65% (restituye 35%). En 14 D N°3 la tasa es 25% (o transitoria vigente) y el crédito es 100% integrado sin restitución."},
+      {"cat":"Regímenes LIR","q":"2. ¿Cuándo conviene 14 D N°8 sobre 14 D N°3?","a":"Cuando los socios están en tramos bajos de IGC (menores a 25%) y se busca liberar caja al no pagar IDPC, siempre que todos los propietarios sean contribuyentes de impuestos finales."},
+      {"cat":"Regímenes LIR","q":"3. ¿Por qué 14 D N°8 perjudica a socios en tramos altos (35%–40%)?","a":"Porque el 100% de la utilidad tributa de inmediato al 35%–40% aunque no retiren nada; ahí conviene 14 D N°3 para pagar 25% y postergar el IGC."},
+      {"cat":"Regímenes LIR","q":"4. ¿Requisitos para entrar y mantenerse en Pro Pyme (14 D)?","a":"Promedio anual de ingresos 3 años <= 75.000 UF (máx. 85.000 UF en 1 año), capital efectivo inicial <= 85.000 UF y rentas pasivas <= 35%."},
+      {"cat":"Regímenes LIR","q":"5. ¿Qué permite el Art. 14 letra E (incentivo al ahorro)?","a":"En 14 D N°3 rebaja de la base imponible hasta 50% de la RLI reinvertida (tope 5.000 UF), reduciendo el IDPC."},
+      {"cat":"Gastos Art. 31 / 21","q":"6. ¿Requisitos del Art. 31 LIR para gasto necesario?","a":"Aptitud para generar renta en el mismo o futuros ejercicios, vínculo con el giro, pagado o adeudado y acreditado fehacientemente."},
+      {"cat":"Gastos Art. 31 / 21","q":"7. ¿Cómo castiga el Art. 21 LIR un gasto rechazado?","a":"No atribuido a socio: impuesto único de 40% a la empresa (inc. 1°). Atribuido a socio: suma a su IGC más 10% de recargo (inc. 3°)."},
+      {"cat":"Gastos Art. 31 / 21","q":"8. ¿Ventaja de caja de base percibida y depreciación instantánea en 14 D N°3?","a":"Ingresos tributan al percibirse y gastos al pagarse; activos fijos se rebajan 100% en el año de compra."},
+      {"cat":"IVA y Cumplimiento","q":"9. ¿Por qué una SpA de servicios paga IVA (19%) desde la Ley 21.420?","a":"La Ley 21.420 gravó todos los servicios remunerados en sociedades de capital; solo quedan exentos los Arts. 12–13 LIVS y Sociedades de Profesionales registradas."},
+      {"cat":"IVA y Cumplimiento","q":"10. ¿Qué establece el Art. 23 N°4 D.L. 825 sobre vehículos?","a":"Automóviles y station wagons no dan Crédito Fiscal (0%), salvo giro habitual o autorización SII. Furgones y maquinaria sí dan crédito."},
+      {"cat":"IVA y Cumplimiento","q":"11. ¿Cómo funciona la proporcionalidad de IVA (Art. 23 N°3)?","a":"Sobre compras de uso común se recupera el % de ventas afectas acumuladas del año sobre el total acumulado (afectas + exentas)."},
+      {"cat":"IVA y Cumplimiento","q":"12. ¿Sanción por facturas falsas (Art. 97 N°4 CT)?","a":"Restitución IVA con reajustes/intereses, rechazo de gasto (Art. 21 al 40%) y delito penal: multa 50% a 400% + presidio."}
+    ]
+
+    fc = [
+      ["Art. 14 A — Semi Integrado","IDPC 27% · Crédito 65% (restitución 35%) · Base devengada · Contabilidad completa."],
+      ["Art. 14 D N°3 — Pro Pyme Gral.","IDPC 25% (o 12,5% trans.) · Crédito 100% · Base percibida · Depreciación instantánea."],
+      ["Art. 14 D N°8 — Transparente","IDPC 0% empresa · 100% directo al IGC socios · Solo contribuyentes impuestos finales."],
+      ["Topes Pro Pyme (Art. 14 D)","Promedio 3 años <= 75.000 UF (máx. 85.000 UF) · Rentas pasivas <= 35%."],
+      ["Art. 31 LIR (Gasto Necesario)","Aptitud generar renta + giro + pagado/adeudado + acreditación fehaciente."],
+      ["Art. 21 LIR (Gasto Rechazado)","Inc. 1°: 40% impuesto único empresa · Inc. 3°: IGC socio + 10% recargo."],
+      ["Art. 14 E (Incentivo Ahorro)","Rebaja hasta 50% de RLI reinvertida (tope 5.000 UF) en Pro Pyme General."],
+      ["Ley 21.420 (IVA Servicios)","SpA / S.A. pagan 19% IVA; exentas Soc. de Profesionales registradas y Arts. 12–13."],
+      ["Art. 23 N°3 y N°4 D.L. 825","N°3: Proporcionalidad acumulada · N°4: Automóviles / station wagons = 0% Crédito."],
+      ["Plazos Inicio / Término Giro","Arts. 68 y 69 CT: dentro de los 2 meses siguientes al mes del hecho."],
+      ["Remanente IVA en UTM","Remanente CLP ÷ UTM mes de declaración (se reajusta al mes siguiente)."],
+      ["Art. 97 N°4 CT (Facturas Falsas)","Delito penal: multa 50% a 400% + presidio + restitución IVA + Art. 21."]
+    ]
+
+    res = [
+      {"titulo":"1. Tasas y Créditos LIR","filas":[("Art. 14 A Semi Integrado","27% · Créd. 65% (Rest. 35%)"),("Art. 14 D N°3 Pro Pyme","25% (o 12,5%) · Créd. 100%"),("Art. 14 D N°8 Transparente","0% empresa · 100% IGC"),("Tope Pro Pyme","<= 75.000 UF (prom. 3a)")]},
+      {"titulo":"2. Gastos y Reinversión","filas":[("Gasto Aceptado","Art. 31 LIR (fehaciente)"),("Gasto Rechazado no atrib.","Art. 21 inc. 1°: 40%"),("Gasto Rechazado atrib.","Art. 21 inc. 3°: IGC + 10%"),("Incentivo al Ahorro","Art. 14 E: 50% RLI (5k UF)")]},
+      {"titulo":"3. IVA (DL 825) y Ley 21.420","filas":[("Servicios SpA / S.A.","19% IVA afecto"),("Soc. Profesionales SII","Exenta IVA"),("Automóviles (Art. 23 N°4)","0% Crédito Fiscal"),("Proporcionalidad (N°3)","Acumulada año calendario")]},
+      {"titulo":"4. Código Tributario","filas":[("Inicio / Término Giro","Arts. 68–69: 2 meses sig."),("Facturas Falsas","Art. 97 N°4: 50%–400% + pena"),("No emisión DTE","Art. 97 N°10: 50%–500%"),("Reparto Exposición","Mauricio 5:00 + Carlos 5:00")]}
+    ]
+
+    sim_html = """<div class="sim-box"><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:8px;">Simulador Comparativo LIR en Vivo (edita tus cifras del caso)</h3>
 <div class="sg">
 <div class="ig"><label>Ingresos Anuales ($)</label><input id="si" type="number" step="5000000" value="180000000" oninput="cS()"></div>
 <div class="ig"><label>Gastos Aceptados Art. 31 ($)</label><input id="ga" type="number" step="5000000" value="110000000" oninput="cS()"></div>
@@ -111,41 +170,31 @@ table{{width:100%;border-collapse:collapse;font-size:.82rem}}th,td{{padding:7px 
 <div class="ig"><label>% Retiro Utilidades</label><input id="pr" type="number" min="0" max="100" step="5" value="50" oninput="cS()"></div>
 <div class="ig"><label>Tasa Media IGC Socios (%)</label><input id="igc" type="number" min="0" max="40" step="1" value="18" oninput="cS()"></div>
 <div class="ig"><label>Tasa IDPC 14 D N°3 (%)</label><select id="d3" onchange="cS()"><option value="25" selected>25,0% (General)</option><option value="12.5">12,5% (Transitoria)</option></select></div>
-</div><div id="sv" class="sbox" style="margin-bottom:10px;"></div><div style="overflow-x:auto" id="stbl"></div>
-</div></div></div>
-<script>
-const SL={SLIDES_JS},QA={QA_JS},FC={FC_JS};
-let dn=new Set(JSON.parse(localStorage.getItem("tr_d")||"[]")),wf="Todos",bl=false,sec=600,iv=null;
-function rS(){{const l=wf==="Todos"?SL:SL.filter(x=>x.who===wf);document.getElementById("sc").innerHTML=l.map(s=>`<div class="sc ${{dn.has(s.n)?'done':''}}"><div class="sh"><div class="st">${{s.titulo}}</div><div class="row"><span class="bw ${{s.who==='Mauricio'?'wm':'wc'}}">${{s.who}}</span><span class="btim">⏱ ${{s.sec}}s</span><button class="btn ${{dn.has(s.n)?'bt':''}}" onclick="tD(${{s.n}})">${{dn.has(s.n)?'✓ Dominado':'Marcar'}}</button></div></div><div class="sb"><div class="chips">${{s.chips.map(c=>`<span class="ch">${{c}}</span>`).join("")}}</div><div class="gbox" onclick="this.classList.toggle('pk')">${{s.guion}}</div><div class="sbox"><b>Ancla visual sin papel:</b> ${{s.simple}}</div></div></div>`).join("");document.getElementById("pt").textContent=`${{dn.size}} / ${{SL.length}}`;document.getElementById("pf").style.width=`${{dn.size/SL.length*100}}%`;}}
-function tD(n){{dn.has(n)?dn.delete(n):dn.add(n);localStorage.setItem("tr_d",JSON.stringify([...dn]));rS();}}
-function fW(w,b){{wf=w;b.parentElement.querySelectorAll(".btn").forEach(x=>x.classList.remove("bp"));b.classList.add("bp");rS();}}
-function tB(){{bl=!bl;document.getElementById("sc").classList.toggle("bl-on",bl);const b=document.getElementById("bb");b.classList.toggle("bo",bl);b.textContent=bl?"👁️ Modo Sin Papel: ON":"👁️ Modo Sin Papel: OFF";}}
-function rQ(c="Todas"){{const l=c==="Todas"?QA:QA.filter(x=>x.cat===c);document.getElementById("qc").innerHTML=l.map((q,i)=>`<div class="qc"><span class="qt">${{q.cat}}</span><div class="qq">${{q.q}}</div><button class="btn bt" onclick="tA('a${{i}}',this)">Ver respuesta</button><div id="a${{i}}" class="qa">${{q.a}}</div></div>`).join("");}}
-function fQ(c,b){{b.parentElement.querySelectorAll(".btn").forEach(x=>{{if(!x.classList.contains("ba"))x.classList.remove("bp")}});b.classList.add("bp");rQ(c);}}
-function tA(id,b){{const o=document.getElementById(id).classList.toggle("op");b.textContent=o?"Ocultar":"Ver respuesta";}}
-function rq(){{const q=QA[Math.floor(Math.random()*QA.length)];document.getElementById("rqs").innerHTML=`<div class="qc" style="border-left-color:var(--amb);background:var(--al)"><span class="qt">${{q.cat}}</span><div class="qq">${{q.q}}</div><button class="btn ba" onclick="tA('ar',this)">Ver respuesta</button><div id="ar" class="qa">${{q.a}}</div></div>`;}}
-function rF(){{document.getElementById("fc").innerHTML=FC.map((f,i)=>`<div class="fc" onclick="this.classList.toggle('fl')"><div class="ff">${{i+1}}. ${{f[0]}}</div><div class="fb"><b>Regla:</b><br>${{f[1]}}</div><div class="fh">Toca para voltear ↻</div></div>`).join("");}}
-function fC(v){{const r=Math.round(v);return(r<0?"-$":"$")+Math.abs(r).toLocaleString("es-CL");}}
-function cS(){{const ing=Math.max(0,+document.getElementById("si").value||0),ga=Math.max(0,+document.getElementById("ga").value||0),gr=Math.max(0,+document.getElementById("gr").value||0),pr=Math.max(0,Math.min(100,+document.getElementById("pr").value||0))/100,ig=Math.max(0,+document.getElementById("igc").value||0)/100,td=(+document.getElementById("d3").value||25)/100;const b=Math.max(0,ing-ga),rr=Math.max(1,b+gr);const iA=b*.27,aA=gr*.4,gA=(((b-iA)*pr)/.73)*(ig-.27*.65),tA=iA+aA+Math.max(0,gA);const i3=b*td,a3=gr*.4,g3=(((b-i3)*pr)/(1-td))*(ig-td),t3=i3+a3+Math.max(0,g3);const g8=(b+gr)*ig,t8=Math.max(0,g8);const rs=[{{n:"Art. 14 A (27%, créd. 65%)",i:iA,a:aA,g:gA,t:tA}},{{n:`Art. 14 D N°3 (${{(td*100).toFixed(1).replace(".",",")}}%, créd. 100%)`,i:i3,a:a3,g:g3,t:t3}},{{n:"Art. 14 D N°8 (0% IDPC)",i:0,a:0,g:g8,t:t8}}];const srt=[...rs].sort((x,y)=>x.t-y.t);document.getElementById("sv").innerHTML=`<b>Más conveniente:</b> ${{srt[0].n}} — Carga total <b>${{fC(srt[0].t)}}</b> (${{(srt[0].t/rr*100).toFixed(2).replace(".",",")}}%), ahorrando <b>${{fC(srt[2].t-srt[0].t)}}</b> vs. ${{srt[2].n.split("(")[0].trim()}}.`;document.getElementById("stbl").innerHTML=`<table><thead><tr><th>Régimen</th><th>IDPC</th><th>Art. 21</th><th>IGC Neto</th><th>Carga Total</th><th>Tasa Ef.</th></tr></thead><tbody>${{rs.map(r=>`<tr class="${{r.n===srt[0].n?'best':''}}"><td>${{r.n}}</td><td>${{fC(r.i)}}</td><td>${{fC(r.a)}}</td><td>${{fC(r.g)}}</td><td>${{fC(r.t)}}</td><td>${{(r.t/rr*100).toFixed(2).replace(".",",")}}%</td></tr>`).join("")}}</tbody></table>`;}}
-function oT(id,b){{document.querySelectorAll(".pan").forEach(p=>p.classList.remove("on"));document.querySelectorAll(".tb").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");b.classList.add("on");}}
-function beep(f=880){{try{{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();setTimeout(()=>{{o.stop();c.close();}},300);}}catch(e){{}}}}
-function pTm(){{const el=document.getElementById("tmr");el.textContent=`${{String(Math.floor(sec/60)).padStart(2,"0")}}:${{String(sec%60).padStart(2,"0")}}`;el.className="td"+(sec<=60?" d":sec<=120?" w":"");let ac=0,cs=SL[SL.length-1];for(const s of SL){{ac+=s.sec;if(600-sec<=ac){{cs=s;break;}}}}document.getElementById("tm").textContent=sec===600?"Bloques 1–4 Mauricio (0:00–5:00) · Bloques 5–8 Carlos (5:00–10:00)":`En curso (${{cs.who}}): Bloque ${{cs.n}} — ${{cs.titulo.split(". ")[1]}}`;}}
-function sT(){{if(iv)return;iv=setInterval(()=>{{if(sec>0){{sec--;pTm();if(sec===300)beep(700);if(sec===60)beep(820);if(sec===0){{beep(980);pT();}}}}}},1000);}}
-function pT(){{clearInterval(iv);iv=null;}}function rT(){{pT();sec=600;pTm();}}
-rS();rQ();rF();cS();pTm();
-</script></body></html>"""
+</div><div id="sv" class="puente" style="margin-bottom:10px;"></div><div style="overflow-x:auto" id="stbl"></div></div>"""
 
-open(HTML_OUT, "w", encoding="utf-8").write(html)
-print(f"[OK] HTML generado: {HTML_OUT} ({os.path.getsize(HTML_OUT)/1024:.1f} KB)")
+    sim_js = """function fC(v){const r=Math.round(v);return(r<0?"-$":"$")+Math.abs(r).toLocaleString("es-CL");}
+function cS(){const ing=Math.max(0,+document.getElementById("si").value||0),ga=Math.max(0,+document.getElementById("ga").value||0),gr=Math.max(0,+document.getElementById("gr").value||0),pr=Math.max(0,Math.min(100,+document.getElementById("pr").value||0))/100,ig=Math.max(0,+document.getElementById("igc").value||0)/100,td=(+document.getElementById("d3").value||25)/100;const b=Math.max(0,ing-ga),rr=Math.max(1,b+gr);const iA=b*.27,aA=gr*.4,gA=(((b-iA)*pr)/.73)*(ig-.27*.65),tA=iA+aA+Math.max(0,gA);const i3=b*td,a3=gr*.4,g3=(((b-i3)*pr)/(1-td))*(ig-td),t3=i3+a3+Math.max(0,g3);const g8=(b+gr)*ig,t8=Math.max(0,g8);const rs=[{n:"Art. 14 A (27%, créd. 65%)",i:iA,a:aA,g:gA,t:tA},{n:`Art. 14 D N°3 (${(td*100).toFixed(1).replace(".",",")}%, créd. 100%)`,i:i3,a:a3,g:g3,t:t3},{n:"Art. 14 D N°8 (0% IDPC)",i:0,a:0,g:g8,t:t8}];const srt=[...rs].sort((x,y)=>x.t-y.t);document.getElementById("sv").innerHTML=`<b>Régimen óptimo:</b> ${srt[0].n} — Carga total <b>${fC(srt[0].t)}</b> (${(srt[0].t/rr*100).toFixed(2).replace(".",",")}% efectiva), ahorrando <b>${fC(srt[2].t-srt[0].t)}</b> vs. ${srt[2].n.split("(")[0].trim()}.`;document.getElementById("stbl").innerHTML=`<table class="cmp-tbl"><thead><tr><th>Régimen</th><th>IDPC</th><th>Art. 21</th><th>IGC Neto</th><th>Carga Total</th><th>Tasa Ef.</th></tr></thead><tbody>${rs.map(r=>`<tr class="${r.n===srt[0].n?'best':''}"><td>${r.n}</td><td>${fC(r.i)}</td><td>${fC(r.a)}</td><td>${fC(r.g)}</td><td>${fC(r.t)}</td><td>${(r.t/rr*100).toFixed(2).replace(".",",")}%</td></tr>`).join("")}</tbody></table>`;}
+cS();"""
 
-env_p = os.path.expanduser("~/.env")
-if os.path.exists(env_p):
-    try:
-        import dropbox
-        env = dict(l.strip().replace('"', "").split("=", 1) for l in open(env_p, encoding="utf-8") if "=" in l and not l.strip().startswith("#"))
-        dbx = dropbox.Dropbox(app_key=env["DROPBOX_APP_KEY"], app_secret=env["DROPBOX_APP_SECRET"], oauth2_refresh_token=env["DROPBOX_REFRESH_TOKEN"], timeout=60)
-        dest = "/ESTUDIO_DEFENSA_TRIBUTARIA_2026/Defensa_10min_Gestion_Tributaria.html"
-        dbx.files_upload(open(HTML_OUT, "rb").read(), dest, mode=dropbox.files.WriteMode.overwrite)
-        print(f"[DROPBOX OK] {dest}")
-    except Exception as e:
-        print(f"[AVISO DROPBOX] {e}")
+    out_html = os.path.join(HERE, "Defensa_10min_Gestion_Tributaria.html")
+    mev.compilar_html_entrenador(
+        ruta_salida=out_html,
+        titulo="Gestión Tributaria — Entrenador Visual 10 Min (Sin Papel)",
+        subtitulo="Mauricio Vargas (5:00) y Carlos Benavides (5:00) | Prof. Richard Villanueva | Flechas ← →",
+        duracion_seg=600,
+        expositores=["Mauricio Vargas", "Carlos Benavides"],
+        slides_data=slides,
+        qa_data=qa,
+        flashcards_data=fc,
+        resumen_cards=res,
+        storage_key="trib_vis_v2",
+        aviso_intermedio_seg=300,
+        tab5_extra_html=sim_html,
+        tab5_extra_js=sim_js,
+        tab5_label="5. Resumen + Simulador LIR",
+    )
+    mev.subir_a_dropbox(out_html, "/ESTUDIO_DEFENSA_TRIBUTARIA_2026/Defensa_10min_Gestion_Tributaria.html")
+
+
+if __name__ == "__main__":
+    main()
